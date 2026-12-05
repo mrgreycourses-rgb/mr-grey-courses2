@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Mr. Grey Billionaire</title>
+<link href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💰</text></svg>" rel="icon"/>
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Inter:wght@400;500;600&display=swap');
+    @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&display=swap');
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { background: #f5f1e8; font-family: 'Inter', sans-serif; color: #1a1a1a; line-height: 1.6; padding: 40px 20px; min-height: 100vh; }
+    .container { max-width: 1400px; margin: 0 auto; }
+    .header { text-align: center; margin-bottom: 80px; }
+    .main-title { font-family: 'Dancing Script', cursive; font-size: 82px; font-weight: 700; color: #1a1a1a; margin: 0 auto 20px; overflow: hidden; white-space: nowrap; animation: typing 3.5s steps(40, end) forwards; width: 0; max-width: 100%; text-align: center; }
+    @keyframes typing { from { width: 0 } to { width: 100% } }
+    .courses-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; margin-bottom: 60px; }
+    .course-card { background: #fff; border-radius: 20px; padding: 40px; box-shadow: 0 10px 40px rgba(0,0,0,.08); border: 1px solid #e8e2d6; transition: all .3s ease; display: flex; flex-direction: column; }
+    .course-card:hover { transform: translateY(-10px); box-shadow: 0 20px 60px rgba(0,0,0,.12); }
+    .course-image { width: 100%; height: 280px; object-fit: cover; object-position: center; border-radius: 12px; margin-bottom: 30px; transition: transform .3s ease; border: 1px solid rgba(184,134,11,.28); box-shadow: 0 8px 22px rgba(80,58,10,.12); }
+    .book-card .course-image { object-position: center 40%; }
+    .course-card:hover .course-image { transform: scale(1.05); }
+    .course-title { font-family: 'Playfair Display', serif; font-size: 28px; font-weight: 700; color: #1a1a1a; margin-bottom: 20px; }
+    .course-price { display: flex; align-items: center; gap: 15px; margin-bottom: 25px; }
+    .old-price { font-size: 20px; color: #999; text-decoration: line-through; }
+    .new-price { font-size: 32px; font-weight: 700; color: #b8860b; text-shadow: 0 1px 0 rgba(255,255,255,.45); }
+    .topics-list { list-style: none; margin-bottom: 30px; flex-grow: 1; }
+    .topics-list li { padding: 5px 0; border-bottom: 1px solid #f0f0f0; position: relative; padding-left: 20px; }
+    .topics-list li:before { content: "✓"; position: absolute; left: 0; color: #b8860b; font-weight: 700; }
+    .topics-list li:last-child { border-bottom: none; }
+    .buy-button { width: 100%; background: linear-gradient(135deg, #f5d76e 0%, #d4af37 48%, #b8860b 100%); color: #fff; padding: 18px; border: none; border-radius: 12px; font-size: 18px; font-weight: 600; cursor: pointer; transition: all .3s ease; margin-top: auto; }
+    .buy-button:hover { background: linear-gradient(135deg, #ffe58a 0%, #d4af37 48%, #9c7100 100%); transform: translateY(-2px); box-shadow: 0 8px 20px rgba(184,134,11,.25); }
+    .modal { display: none; position: fixed; z-index: 1000; inset: 0; width: 100%; height: 100%; background: rgba(0,0,0,.8); justify-content: center; align-items: center; padding: 15px; }
+    .modal-content { background: white; padding: 36px; border-radius: 20px; width: 95%; max-width: 500px; box-shadow: 0 20px 60px rgba(0,0,0,.3); max-height: 90vh; overflow-y: auto; }
+    .docs-modal .modal-content { max-width: 800px; max-height: 85vh; }
+    .modal-title { font-family: 'Playfair Display', serif; font-size: 28px; margin-bottom: 18px; text-align: center; color: #1a1a1a; }
+    .docs-content { max-height: 60vh; overflow-y: auto; padding: 20px; background: #f9f9f9; border-radius: 10px; margin-bottom: 20px; line-height: 1.6; }
+    .docs-content h3 { color: #d4af37; margin: 20px 0 10px; font-size: 18px; }
+    .docs-content p { margin-bottom: 15px; }
+    .docs-content ul { margin-bottom: 15px; padding-left: 20px; }
+    .course-summary { padding: 16px; background: #faf7f0; border: 1px solid #e8e2d6; border-radius: 12px; margin-bottom: 18px; text-align: center; }
+    .course-summary-name { font-family: 'Playfair Display', serif; font-size: 22px; font-weight: 700; color: #1a1a1a; }
+    .course-summary-price { font-size: 26px; font-weight: 700; color: #b8860b; margin-top: 4px; }
+    .step-box { background: #fff8e1; padding: 16px 18px; border-radius: 12px; margin-bottom: 16px; border-left: 4px solid #d4af37; font-size: 14px; line-height: 1.6; }
+    .step-box strong { color: #1a1a1a; }
+    .step-box a.bot-inline-link { color: #0077b5; font-weight: 600; text-decoration: underline; }
+    .step-box a.bot-inline-link:hover { color: #005582; }
+    .action-btn { display: block; width: 100%; text-align: center; padding: 16px 18px; border-radius: 12px; font-size: 17px; font-weight: 600; text-decoration: none; transition: all .25s ease; margin-bottom: 12px; }
+    .btn-mono { background: linear-gradient(135deg, #f5d76e 0%, #d4af37 48%, #b8860b 100%); color: #fff; }
+    .btn-mono:hover { background: linear-gradient(135deg, #ffe58a 0%, #d4af37 48%, #9c7100 100%); transform: translateY(-2px); box-shadow: 0 8px 20px rgba(184,134,11,.25); }
+    .btn-bot { background: #0088cc; color: #fff; }
+    .btn-bot:hover { background: #0077b5; transform: translateY(-2px); box-shadow: 0 8px 20px rgba(0,136,204,.25); }
+    .checkbox-group { display: flex; align-items: flex-start; gap: 10px; margin: 14px 0 18px; padding: 12px 14px; background: #f8f9fa; border-radius: 10px; }
+    .checkbox-group input[type="checkbox"] { margin-top: 3px; transform: scale(1.2); cursor: pointer; }
+    .checkbox-group label { font-size: 13px; line-height: 1.45; color: #444; cursor: pointer; }
+    .checkbox-group a { color: #b8860b; font-weight: 600; text-decoration: none; cursor: pointer; }
+    .checkbox-group a:hover { text-decoration: underline; }
+    .close { float: right; font-size: 28px; font-weight: bold; cursor: pointer; color: #999; line-height: 1; }
+    .close:hover { color: #333; }
+    .footer { text-align: center; padding: 40px 20px; margin-top: 50px; border-top: 1px solid #e8e2d6; background: #f9f9f9; }
+    .footer-links { display: flex; justify-content: center; gap: 30px; flex-wrap: wrap; margin-bottom: 20px; }
+    .footer-link { color: #666; text-decoration: none; font-size: 14px; cursor: pointer; transition: color .3s ease; }
+    .footer-link:hover { color: #d4af37; }
+    .copyright { color: #999; font-size: 12px; }
+    @media (max-width: 1200px) { .courses-grid { grid-template-columns: 1fr; max-width: 600px; margin: 0 auto 60px; } .main-title { font-size: 62px; } }
+    @media (max-width: 768px) { body { padding: 25px 14px; } .header { margin-bottom: 45px; } .main-title { font-size: 40px; } .course-card { padding: 25px; } .course-image { height: 200px; } .modal-content { padding: 22px 16px; margin: 10px; } .docs-modal .modal-content { padding: 20px; } .docs-content { padding: 15px; font-size: 14px; } .footer-links { gap: 20px; flex-direction: column; } }
+
+    .footer-benefits { display: grid; grid-template-columns: repeat(3, 1fr); max-width: 850px; margin: 0 auto 28px; gap: 18px; }
+    .footer-benefit { color: #4b3820; font-family: 'Playfair Display', serif; font-size: 18px; padding: 12px; border-right: 1px solid #c59a36; }
+    .footer-benefit:last-child { border-right: 0; }
+    .footer-benefit-icon { display: block; color: #b8860b; font-size: 28px; margin-bottom: 5px; }
+    .footer-slogan { color: #8b5e18; font-family: 'Dancing Script', cursive; font-size: 30px; margin: 10px auto 24px; }
+    @media (max-width: 600px) { .footer-benefits { grid-template-columns: 1fr; gap: 4px; } .footer-benefit { border-right: 0; border-bottom: 1px solid #e3d2aa; } .footer-slogan { font-size: 25px; } }
+</style>
+</head>
+<body>
+<div class="container">
+<div class="header"><h1 class="main-title">Mr. Grey Billionaire</h1></div>
+<div class="courses-grid">
+
+    <!-- КУРС 1: ТВОЁ ПРЕДНАЗНАЧЕНИЕ -->
+    <div class="course-card">
+        <img alt="Иллюстрация курса «Твоё Предназначение»" class="course-image" loading="lazy" src="https://i.postimg.cc/vT3GDd65/IMG-0389.jpg"/>
+        <h2 class="course-title" id="title-002"></h2>
+        <div class="course-price">
+            <span class="old-price" id="old-002"></span>
+            <span class="new-price" id="new-002"></span>
+        </div>
+        <ul class="topics-list">
+            <li>Как найти своё предназначение</li>
+            <li>Как раскрыть свой потенциал</li>
+            <li>Как жить осознанно</li>
+            <li>Как определить миссию и цели жизни</li>
+            <li>Как найти свой путь и призвание</li>
+            <li>Как обрести внутреннюю гармонию</li>
+            <li>Как реализовать себя в жизни</li>
+        </ul>
+        <button class="buy-button" onclick="openOrderForm('002')">Хочу!</button>
+    </div>
+
+    <!-- КУРС 2: СЕКРЕТЫ БОГАТСТВА -->
+    <div class="course-card">
+        <img alt="Иллюстрация курса «Секреты Богатства»" class="course-image" loading="lazy" src="https://i.postimg.cc/YSqZqmz2/IMG-0390.jpg"/>
+        <h2 class="course-title" id="title-001"></h2>
+        <div class="course-price">
+            <span class="old-price" id="old-001"></span>
+            <span class="new-price" id="new-001"></span>
+        </div>
+        <ul class="topics-list">
+            <li>Как управлять финансами</li>
+            <li>Как создать стабильный доход</li>
+            <li>Как достичь финансовой свободы</li>
+            <li>Мышление миллионера</li>
+            <li>Инвестиции для начинающих</li>
+            <li>Финансовая грамотность</li>
+            <li>Создание денежных потоков</li>
+        </ul>
+        <button class="buy-button" onclick="openOrderForm('001')">Хочу!</button>
+    </div>
+
+    <!-- КУРС 3: КАК ДОСТИГАТЬ ЦЕЛИ -->
+    <div class="course-card">
+        <img alt="Иллюстрация курса «Как достигать Цели»" class="course-image" loading="lazy" src="https://i.postimg.cc/yYmbmTfm/IMG-0391.jpg"/>
+        <h2 class="course-title" id="title-003"></h2>
+        <div class="course-price">
+            <span class="old-price" id="old-003"></span>
+            <span class="new-price" id="new-003"></span>
+        </div>
+        <ul class="topics-list">
+            <li>Как ставить цели правильно</li>
+            <li>Как планировать и действовать</li>
+            <li>Как реализовать мечты</li>
+            <li>Планирование и дисциплина</li>
+            <li>Как преодолевать препятствия</li>
+            <li>Как сохранять мотивацию</li>
+            <li>Как доводить начатое до конца</li>
+        </ul>
+        <button class="buy-button" onclick="openOrderForm('003')">Хочу!</button>
+    </div>
+
+    <!-- КНИГА 1: ТВОЁ ПРЕДНАЗНАЧЕНИЕ -->
+    <div class="course-card book-card">
+        <img alt="Книга «Твоё Предназначение»" class="course-image" loading="lazy" src="https://i.postimg.cc/QtsKSHY9/D2F39D17-176A-4CE8-AE69-67D4D2486861.png"/>
+        <h2 class="course-title" id="title-004"></h2>
+        <div class="course-price">
+            <span class="old-price" id="old-004"></span>
+            <span class="new-price" id="new-004"></span>
+        </div>
+        <ul class="topics-list">
+            <li>Кто ты на самом деле</li>
+            <li>Раскрой свои сильные стороны</li>
+            <li>Матрица судьбы: путь к самопознанию</li>
+            <li>Что мешает двигаться вперёд</li>
+            <li>Преврати желания в цели и результат</li>
+            <li>Дисциплина и движение вперёд</li>
+            <li>Создай своё видение будущего</li>
+        </ul>
+        <button class="buy-button" onclick="openOrderForm('004')">Хочу!</button>
+    </div>
+
+    <!-- КНИГА 2: ИСКУССТВО ДОСТИЖЕНИЯ ЦЕЛЕЙ -->
+    <div class="course-card book-card">
+        <img alt="Книга «Искусство Достижения Целей»" class="course-image" loading="lazy" src="https://i.postimg.cc/rwXV57Pm/D0AA323B-F309-4BF6-B0B6-A70AC6B7DA09.png"/>
+        <h2 class="course-title" id="title-005"></h2>
+        <div class="course-price">
+            <span class="old-price" id="old-005"></span>
+            <span class="new-price" id="new-005"></span>
+        </div>
+        <ul class="topics-list">
+            <li>Как находить свои цели</li>
+            <li>Как переходить к действиям</li>
+            <li>Как превращать мечты в результат</li>
+            <li>Система и дисциплина</li>
+            <li>Как проходить преграды</li>
+            <li>Как удерживать фокус и энергию</li>
+            <li>Как доводить дела до финала</li>
+        </ul>
+        <button class="buy-button" onclick="openOrderForm('005')">Хочу!</button>
+    </div>
+
+    <!-- КНИГА 3: ЗАКОНЫ БОГАТСТВА -->
+    <div class="course-card book-card">
+        <img alt="Книга «Законы Богатства»" class="course-image" loading="lazy" src="https://i.postimg.cc/2yW6DYtR/136813DF-020A-4AE5-86F2-87F366C9C06F.png"/>
+        <h2 class="course-title" id="title-006"></h2>
+        <div class="course-price">
+            <span class="old-price" id="old-006"></span>
+            <span class="new-price" id="new-006"></span>
+        </div>
+        <ul class="topics-list">
+            <li>Как создать финансовую подушку</li>
+            <li>Источники стабильного дохода</li>
+            <li>Как начать инвестировать</li>
+            <li>Как запускать денежные потоки</li>
+            <li>Ошибки, которые мешают стать богаче</li>
+            <li>Законы управления деньгами</li>
+            <li>Ваш путь к финансовой свободе</li>
+        </ul>
+        <button class="buy-button" onclick="openOrderForm('006')">Хочу!</button>
+    </div>
+
+</div>
+</div>
+<div class="footer">
+    <div class="footer-benefits">
+        <div class="footer-benefit"><span class="footer-benefit-icon">💎</span>Личностный рост</div>
+        <div class="footer-benefit"><span class="footer-benefit-icon">📈</span>Финансовая свобода</div>
+        <div class="footer-benefit"><span class="footer-benefit-icon">🏆</span>Успех и достижения</div>
+    </div>
+    <p class="footer-slogan">Инвестируй в себя — создавай жизнь мечты!</p>
+    <div class="footer-links">
+        <a class="footer-link" onclick="openDocumentModal('offer')">📄 Публичная оферта</a>
+        <a class="footer-link" onclick="openDocumentModal('privacy')">🔒 Политика конфиденциальности</a>
+        <a class="footer-link" onclick="openDocumentModal('terms')">📑 Договор оказания услуг</a>
+    </div>
+    <p class="copyright">© 2024 Mr. Grey Billionaire. Все права защищены.</p>
+</div>
+
+<!-- МОДАЛЬНОЕ ОКНО ОПЛАТЫ И ОТПРАВКИ ЧЕКА В БОТА -->
+<div class="modal" id="orderModal">
+<div class="modal-content">
+    <span class="close" onclick="closeOrderForm()">×</span>
+    <h2 class="modal-title" id="modalTitle">Оплата курса</h2>
+
+    <div class="course-summary">
+        <div class="course-summary-name" id="modalCourseName"></div>
+        <div class="course-summary-price" id="modalCoursePrice"></div>
+    </div>
+
+    <div class="checkbox-group">
+        <input id="agreeTerms" name="agreeTerms" checked type="checkbox"/>
+        <label for="agreeTerms">Я соглашаюсь с <a onclick="openDocumentModal('offer')">публичной офертой</a>, <a onclick="openDocumentModal('privacy')">политикой конфиденциальности</a> и <a onclick="openDocumentModal('terms')">договором оказания услуг</a></label>
+    </div>
+
+    <div class="step-box">
+        <strong>1.</strong> <span id="step1Text">Оплатите курс по ссылке Monobank.</span><br/>
+        <strong>2.</strong> Откройте <a class="bot-inline-link" href="https://t.me/MrGreyCoursesBot" target="_blank" rel="noopener noreferrer" onclick="return checkTermsAgreement(event)">@MrGreyCoursesBot</a> и пришлите скриншот чека через 🖇️. (Или напишите <strong>оплата</strong>).<br/>
+        <strong>3.</strong> <span id="step3Text">После проверки оплаты вас добавят в группу телеграмм.</span>
+    </div>
+
+    <a class="action-btn btn-mono" id="monoPayLink" href="#" target="_blank" rel="noopener noreferrer" onclick="return checkTermsAgreement(event)">
+        💳 Оплатить в Monobank
+    </a>
+
+    <a class="action-btn btn-bot" id="telegramBotLink" href="https://t.me/MrGreyCoursesBot" target="_blank" rel="noopener noreferrer" onclick="return checkTermsAgreement(event)">
+        📸 Перейти в @MrGreyCoursesBot и отправить чек
+    </a>
+</div>
+</div>
+
+<!-- МОДАЛЬНОЕ ОКНО ДОКУМЕНТОВ -->
+<div class="modal docs-modal" id="docsModal">
+<div class="modal-content">
+    <span class="close" onclick="closeDocumentModal()">×</span>
+    <h2 class="modal-title" id="docsTitle">Документ</h2>
+    <div class="docs-content" id="docsContent"></div>
+</div>
+</div>
