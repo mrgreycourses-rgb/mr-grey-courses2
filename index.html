@@ -255,3 +255,178 @@
     <div class="docs-content" id="docsContent"></div>
 </div>
 </div>
+
+<script>
+    const BOT_URL = 'https://t.me/MrGreyCoursesBot';
+
+    // Одна общая ссылка Monobank для всех книг
+    const BOOK_JAR = 'https://send.monobank.ua/jar/2CyAZdewZG';
+
+    const COURSES = {
+        '001': {
+            name: 'Курс «Секреты Богатства»',
+            price: 1000,
+            oldPrice: 5000,
+            jar: 'https://send.monobank.ua/jar/87iGHDjBx8'
+        },
+        '002': {
+            name: 'Курс «Твоё Предназначение»',
+            price: 500,
+            oldPrice: 3000,
+            jar: 'https://send.monobank.ua/jar/iAotyRB15'
+        },
+        '003': {
+            name: 'Курс «Как достигать Цели»',
+            price: 450,
+            oldPrice: 3000,
+            jar: 'https://send.monobank.ua/jar/8DtbgApXf6'
+        },
+        '004': {
+            name: 'Книга «Твоё Предназначение»',
+            type: 'book',
+            price: 250,
+            oldPrice: 1000,
+            jar: BOOK_JAR
+        },
+        '005': {
+            name: 'Книга «Искусство Достижения Целей»',
+            type: 'book',
+            price: 250,
+            oldPrice: 1000,
+            jar: BOOK_JAR
+        },
+        '006': {
+            name: 'Книга «Законы Богатства»',
+            type: 'book',
+            price: 250,
+            oldPrice: 1000,
+            jar: BOOK_JAR
+        }
+    };
+
+    document.addEventListener('DOMContentLoaded', () => {
+        Object.keys(COURSES).forEach(id => {
+            const course = COURSES[id];
+
+            const titleEl = document.getElementById(`title-${id}`);
+            if (titleEl) titleEl.textContent = course.name;
+
+            const newPriceEl = document.getElementById(`new-${id}`);
+            if (newPriceEl) newPriceEl.textContent = `${course.price} грн`;
+
+            const oldPriceEl = document.getElementById(`old-${id}`);
+            if (oldPriceEl) oldPriceEl.textContent = course.oldPrice ? `${course.oldPrice} грн` : '';
+        });
+
+        const botLinkEl = document.getElementById('telegramBotLink');
+        if (botLinkEl) botLinkEl.href = BOT_URL;
+    });
+
+    const documents = {
+        offer: {
+            title: '📄 ПУБЛИЧНАЯ ОФЕРТА',
+            content: `
+                <h3>1. ОБЩИЕ ПОЛОЖЕНИЯ</h3>
+                <p>1.1. Данный документ является предложением TM Mr.Grey (далее — Исполнитель) заключить договор на оказание информационно-консультационных услуг.</p>
+                <p>1.2. Акцептом оферты является полная оплата Заказчиком выбранного курса или книги.</p>
+                <h3>2. ПРЕДМЕТ ДОГОВОРА</h3>
+                <p>2.1. Исполнитель предоставляет доступ к информационным материалам выбранного курса или книги.</p>
+                <p>2.2. Формат предоставления услуг: видеозаписи, книга в формате PDF и иные учебные материалы в Telegram-канале.</p>
+                <h3>3. ПОРЯДОК ОПЛАТЫ И ДОСТУПА</h3>
+                <p>3.1. Доступ предоставляется после проверки поступления оплаты.</p>
+                <p>3.2. Срок доступа к материалам: бессрочно, если иное не указано в описании курса.</p>
+                <h3>4. ВОЗВРАТ СРЕДСТВ</h3>
+                <p>4.1. Условия возврата не предусмотрены, т.к. данный информационный продукт является авторским правом и как только он вам будет предоставлен, то считается что услуга оказана.</p>
+                <h3>5. АВТОРСКИЕ ПРАВА</h3>
+                <p>5.1. Материалы курса и книги защищены авторским правом. Их копирование, распространение, предоставление ссылок на закрытые группы и перепродажа без разрешения правообладателя запрещены.</p>
+            `
+        },
+        privacy: {
+            title: '🔒 ПОЛИТИКА КОНФИДЕНЦИАЛЬНОСТИ',
+            content: `
+                <h3>1. КАКИЕ ДАННЫЕ СОБИРАЮТСЯ</h3>
+                <ul>
+                    <li>Имя и никнейм пользователя Telegram</li>
+                    <li>Информация о выбранном курсе или книге и заказе</li>
+                    <li>Скриншот или документ чека для проверки оплаты</li>
+                </ul>
+                <h3>2. ДЛЯ ЧЕГО ИСПОЛЬЗУЮТСЯ ДАННЫЕ</h3>
+                <ul>
+                    <li>Обработка заказа и проверка оплаты</li>
+                    <li>Предоставление доступа к соответствующему курсу или книге</li>
+                    <li>Связь с покупателем по вопросам заказа и поддержки</li>
+                </ul>
+                <h3>3. ПЕРЕДАЧА И ЗАЩИТА ДАННЫХ</h3>
+                <p>Переписка и чек передаются через Telegram-бота для проверки оплаты. Данные вашей банковской карты на этом сайте не собираются и не запрашиваются.</p>
+            `
+        },
+        terms: {
+            title: '📑 ДОГОВОР ОКАЗАНИЯ УСЛУГ',
+            content: `
+                <h3>1. СРОКИ ОКАЗАНИЯ УСЛУГ</h3>
+                <ul><li>Доступ к материалам предоставляется после проверки поступления оплаты.</li></ul>
+                <h3>2. ОБЯЗАННОСТИ СТОРОН</h3>
+                <p><strong>Исполнитель обязуется:</strong></p>
+                <ul><li>Предоставить оплаченный доступ к материалам выбранного курса или книги.</li></ul>
+                <p><strong>Заказчик обязуется:</strong></p>
+                <ul><li>Не распространять материалы курса или книги и соблюдать авторские права.</li></ul>
+                <h3>3. ОТВЕТСТВЕННОСТЬ</h3>
+                <p>Исполнитель не гарантирует конкретные финансовые, карьерные или иные результаты обучения. Результаты зависят от действий и обстоятельств Заказчика.</p>
+            `
+        }
+    };
+
+    function openDocumentModal(docType) {
+        document.getElementById('docsTitle').textContent = documents[docType].title;
+        document.getElementById('docsContent').innerHTML = documents[docType].content;
+        document.getElementById('docsModal').style.display = 'flex';
+    }
+    function closeDocumentModal() { document.getElementById('docsModal').style.display = 'none'; }
+
+    function openOrderForm(courseId) {
+        const courseData = COURSES[courseId];
+        if (!courseData) {
+            alert('Ошибка: товар не найден');
+            return;
+        }
+
+        const isBook = courseData.type === 'book';
+        document.getElementById('modalTitle').textContent = isBook ? 'Оплата книги' : 'Оплата курса';
+        document.getElementById('step1Text').textContent = isBook ? 'Оплатите книгу по ссылке Monobank.' : 'Оплатите курс по ссылке Monobank.';
+        document.getElementById('step3Text').textContent = isBook
+            ? 'После проверки оплаты вас добавят в Telegram-канал, где вы получите книгу в PDF.'
+            : 'После проверки оплаты вас добавят в группу телеграмм.';
+
+        document.getElementById('modalCourseName').textContent = courseData.name;
+        document.getElementById('modalCoursePrice').textContent = `${courseData.price} грн`;
+        document.getElementById('monoPayLink').href = courseData.jar;
+        document.getElementById('monoPayLink').textContent = `💳 Оплатить ${courseData.price} грн в Monobank`;
+        document.getElementById('orderModal').style.display = 'flex';
+    }
+    function closeOrderForm() { document.getElementById('orderModal').style.display = 'none'; }
+
+    function checkTermsAgreement(event) {
+        const agreed = document.getElementById('agreeTerms').checked;
+        if (!agreed) {
+            event.preventDefault();
+            alert('Пожалуйста, отметьте согласие с офертой и политикой конфиденциальности.');
+            return false;
+        }
+        return true;
+    }
+
+    window.addEventListener('click', function(event) {
+        const orderModal = document.getElementById('orderModal');
+        const docsModal = document.getElementById('docsModal');
+        if (event.target === orderModal) closeOrderForm();
+        if (event.target === docsModal) closeDocumentModal();
+    });
+    document.addEventListener('keydown', function(event) {
+        if (event.key === 'Escape') { closeOrderForm(); closeDocumentModal(); }
+    });
+
+    localStorage.setItem('site_version', '9.4');
+    console.log('Mr. Grey Courses v9.4');
+</script>
+</body>
+</html>
